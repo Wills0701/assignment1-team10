@@ -1,0 +1,11 @@
+--- js.c	2025-10-28 11:14:03.000000000 +0000
++++ js.c.patched	2025-11-14 03:05:35.265196800 +0000
+@@ -37,7 +37,7 @@
+ 
+     if (isalpha(*src)) {
+         int i = 0;
+-        while (isalnum(*src)) current.text[i++] = *src++;
++        while (isalnum(*src) && i < 63) current.text[i++] = *src++;
+         current.text[i] = '\0';
+         if (strcmp(current.text, "let") == 0) current.type = TOKEN_LET;
+         else current.type = TOKEN_ID;
